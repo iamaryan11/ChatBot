@@ -1,0 +1,265 @@
+/* ----------------------------------------------------------------------------------- */
+/* CSS for Modern Chatbot Interface (Ultimate Polish)                                 */
+/* Theme: Deep Midnight Blue with Luminous Purple Accents (Dark Mode)                 */
+/* ----------------------------------------------------------------------------------- */
+
+/* Import Inter font (Assumes this is linked in your HTML <head>) */
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap'); */
+
+/* Overall page background and font */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Deep Midnight Blue Gradient */
+    background: linear-gradient(135deg, #1c2b3a 0%, #223040 100%); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #e0e7ee; /* Light blue-grey text */
+}
+
+/* Main Chat Container */
+.chat-container {
+    background-color: #253447; /* Container BG - slightly lighter than body */
+    border-radius: 20px; 
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.5), /* Outer deep shadow */
+        inset 0 0 15px rgba(255, 255, 255, 0.05); /* Inner light for depth */
+    width: 100%;
+    max-width: 800px; /* Slightly wider */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    box-sizing: border-box;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid rgba(168, 120, 225, 0.2); /* Subtle accent border */
+}
+
+.chat-container:hover {
+    transform: translateY(-10px) scale(1.005);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    color: #e0e7ee;
+    margin-bottom: 30px;
+    font-size: 3em; 
+    font-weight: 800; /* Extra bold */
+    letter-spacing: -1.5px;
+    position: relative;
+    padding-bottom: 15px;
+    text-shadow: 0 0 10px rgba(168, 120, 225, 0.5); /* Electric glow */
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 100px; /* Wider, more dominant underline */
+    height: 5px;
+    /* Luminous Gradient */
+    background: linear-gradient(to right, #a878e1, #c0a6f0); 
+    border-radius: 3px;
+}
+
+/* Response Display Window */
+.response-window {
+    min-height: 280px; 
+    background-color: #162230; /* Darkest background for content */
+    border: 1px solid rgba(168, 120, 225, 0.15);
+    border-radius: 12px;
+    padding: 30px;
+    overflow-y: auto;
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #cccccc;
+    box-shadow: 
+        inset 0 5px 15px rgba(0, 0, 0, 0.5), /* Deep inner shadow */
+        0 2px 5px rgba(0, 0, 0, 0.2); /* Subtle lift */
+    position: relative;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    transition: border-color 0.3s ease;
+}
+
+.response-window:focus-within {
+    border-color: #a878e1;
+}
+
+/* Code highlighting within the response window */
+.response-window code {
+    background-color: #3b4d61; /* Matches container color */
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-size: 0.95em;
+    color: #c0a6f0; /* Code color */
+}
+
+.response-window p:first-child {
+    font-weight: 700;
+    color: #a878e1; /* Luminous purple for bot's name */
+    margin-bottom: 18px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    padding-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.2em;
+}
+
+/* Scrollbar styling for WebKit browsers */
+.response-window::-webkit-scrollbar {
+    width: 10px;
+}
+
+.response-window::-webkit-scrollbar-track {
+    background: #162230;
+}
+
+.response-window::-webkit-scrollbar-thumb {
+    background: #5a6e84;
+    border-radius: 5px;
+    border: 2px solid #162230;
+}
+
+.response-window::-webkit-scrollbar-thumb:hover {
+    background: #a878e1; /* Accent color on hover */
+}
+
+/* Input Form */
+.input-form {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.input-form input {
+    flex-grow: 1;
+    padding: 16px 25px; 
+    background-color: #162230;
+    border: 1px solid #5a6e84; 
+    border-radius: 35px; /* Fully rounded pill */
+    font-size: 1.1em;
+    color: #ecf0f1;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.4);
+    caret-color: #a878e1;
+}
+
+.input-form input::placeholder {
+    color: #8898a9;
+}
+
+.input-form input:focus {
+    border-color: #a878e1; /* Luminous border on focus */
+    box-shadow: 
+        0 0 0 4px rgba(168, 120, 225, 0.3), 
+        inset 0 3px 8px rgba(0, 0, 0, 0.5);
+    outline: none;
+    background-color: #1f2d3f; 
+}
+
+.input-form button {
+    padding: 16px 35px;
+    /* Gradient button */
+    background: linear-gradient(135deg, #a878e1, #c0a6f0); 
+    color: white;
+    border: none;
+    border-radius: 35px;
+    cursor: pointer;
+    font-size: 1.15em;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(168, 120, 225, 0.5); /* Strong button shadow */
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.input-form button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #c0a6f0, #d4bbff); 
+    transform: translateY(-4px) scale(1.03); 
+    box-shadow: 0 12px 30px rgba(168, 120, 225, 0.7);
+}
+
+.input-form button:disabled {
+    background: linear-gradient(135deg, #4d386b, #6b578c); 
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.6;
+}
+
+/* Loading Spinner (enhanced) */
+.loading-spinner {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.1em;
+    color: #a878e1; /* Accent color for visibility */
+    animation: fadePulse 1.8s infinite ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.loading-spinner::before {
+    content: '🤖'; /* Use a robot icon */
+    font-size: 1.3em;
+    animation: bounce 1.5s infinite ease-in-out;
+    color: #c0a6f0;
+}
+
+@keyframes fadePulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .chat-container {
+        margin: 10px;
+        padding: 20px;
+        border-radius: 15px;
+    }
+    h1 {
+        font-size: 2em;
+        margin-bottom: 15px;
+    }
+    h1::after {
+        width: 40px;
+        height: 3px;
+    }
+    .response-window {
+        min-height: 150px;
+        padding: 15px;
+        font-size: 0.95em;
+    }
+    .input-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .input-form input,
+    .input-form button {
+        width: 100%;
+        font-size: 1em;
+        padding: 14px 20px;
+    }
+}
